@@ -6,3 +6,7 @@ alembic
 pydantic
 fastapi-pagination
 python-dotenv
+pytest
+pytest-asyncio
+httpx
+anyio

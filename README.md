@@ -182,6 +182,51 @@ Ao tentar cadastrar um atleta com CPF já existente, a API captura `sqlalchemy.e
 
 ---
 
+## Testes Automatizados
+
+Os testes unitários e de integração foram construídos para garantir a qualidade da WorkoutAPI.
+
+### Pré-requisitos
+
+- Python 3.11 ativo  
+- Dependências de teste instaladas:
+  - pytest  
+  - pytest-asyncio  
+  - httpx  
+  - anyio  
+
+Instale-as com:
+
+```bash
+pip install pytest pytest-asyncio httpx anyio
+```
+
+### Estrutura dos Testes
+
+- **tests/conftest.py**  
+  Configura um banco SQLite em memória e substitui a sessão do PostgreSQL para isolar os testes.
+
+- **tests/test_entities.py**  
+  Contém casos para:
+  - criação de categoria e centro de treinamento  
+  - criação e listagem de atletas com filtros por nome e cpf  
+  - paginação básica via fastapi-pagination  
+  - tratamento de duplicidade de CPF, retornando status 303  
+
+### Como Executar
+
+No diretório raiz do projeto, execute:
+
+```bash
+pytest --maxfail=1 --disable-warnings -q
+```
+
+- `--maxfail=1` interrompe nos primeiros erros  
+- `-q` gera saída concisa  
+
+Os testes validam o funcionamento de todos os endpoints principais, garantindo criação, listagem, filtros, paginação e captura de `IntegrityError` para CPF duplicado.
+
+
 ## Exemplo de Uso
 
 1. Cadastrar categoria:
